@@ -1,4 +1,10 @@
-This page contains sample prompts that incorporate VectorCode with different LLMs. You may either use these directly or modify them to fit your need. If you successfully get VectorCode working with a model that is not listed here, feel free to contribute!
+This page contains sample prompts that incorporate VectorCode with different LLMs. 
+You may either use these directly or modify them to fit your need. Even if your
+model is not listed here, it might still be worthy trying some of the configs
+because a lot of the LLMs can understand things even if they weren't
+specifically trained on them.
+
+If you successfully get VectorCode working with a model that is not listed here, feel free to contribute!
 
 # [`Qwen2.5-Coder`](https://huggingface.co/collections/Qwen/qwen25-coder-66eaa22e6f99801bf65b0c2f)
 ```lua
@@ -16,3 +22,4 @@ prompt = function(pref, suff)
     .. "<|fim_middle|>"
 end
 ```
+This template also worked for [`DeepSeek-V3`](https://www.deepseek.com/).
