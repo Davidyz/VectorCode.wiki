@@ -30,7 +30,23 @@ prompt = function(pref, suff)
     .. "<|fim_middle|>"
 end
 ```
-This template also worked for [`DeepSeek-V3`](https://www.deepseek.com/).
+# [`DeepSeek-V3`](https://www.deepseek.com/)
+```lua
+prompt = function(pref, suff)
+  local prompt_message = ([[Perform fill-in-middle from the following snippet of a %s code. Respond with only the filled-in code.]]):format(vim.bo.filetype)
+  local cache_result = vectorcode_cacher.query_from_cache(0)
+  for _, file in ipairs(cache_result) do
+    prompt_message = prompt_message .. "<|file_sep|>" .. file.path .. "\n" .. file.document
+  end
+  return prompt_message
+    .. "<|fim_begin|>"
+    .. pref
+    .. "<|fim_hole|>"
+    .. suff
+    .. "<|fim_end|>"
+end
+```
+Reference: [DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence](https://arxiv.org/abs/2406.11931)
 
 # [`StarCoder 2`](https://github.com/bigcode-project/starcoder2)
 
