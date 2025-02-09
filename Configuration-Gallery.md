@@ -30,6 +30,8 @@ prompt = function(pref, suff)
     .. "<|fim_middle|>"
 end
 ```
+References: [`QwenLM/Qwen2.5-Coder`](https://github.com/QwenLM/Qwen2.5-Coder?tab=readme-ov-file#3-file-level-code-completion-fill-in-the-middle)
+
 # [`DeepSeek-V3`](https://www.deepseek.com/)
 ```lua
 prompt = function(pref, suff)
@@ -48,6 +50,24 @@ end
 ```
 Reference: [DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence](https://arxiv.org/abs/2406.11931)
 
+# [`Gemini`]()
+```lua
+prompt = function(pref, suff)
+  local prompt_message = ([[Perform fill-in-middle from the following snippet of a %s code. Respond with only the filled-in code.]]):format(vim.bo.filetype)
+  local cache_result = vectorcode_cacher.query_from_cache(0)
+  for _, file in ipairs(cache_result) do
+    prompt_message = prompt_message .. "<|file_separator|>" .. file.path .. "\n" .. file.document
+  end
+  return prompt_message
+    .. "<|fim_prefix|>"
+    .. pref
+    .. "<|fim_suffix|>"
+    .. suff
+    .. "<|fim_middle|>"
+end
+```
+References: [Gemma formatting and system instructions
+](https://ai.google.dev/gemma/docs/formatting)
 # [`StarCoder 2`](https://github.com/bigcode-project/starcoder2)
 
 ```lua
