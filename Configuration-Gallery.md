@@ -67,3 +67,23 @@ prompt = function(pref, suff)
     .. " <MID>"
 end
 ```
+Reference: [Ollama Codellama model page](https://ollama.com/library/codellama)
+
+# [`Codestral`](https://mistral.ai/en/news/codestral-2501)
+```lua
+prompt = function(pref, suff)
+  local prompt_message =
+    "Perform fill in the middle completion based on the following content. Content that follows `[CONTEXT]` is a file in the repository that may be useful. Make use of them where necessary."
+  local cache_result = vectorcode_cacher.query_from_cache(0)
+  for _, file in ipairs(cache_result) do
+    prompt_message = prompt_message .. "[CONTEXT]" .. file.path .. "\n" .. file.document
+  end
+  return prompt_message
+    .. " [PREFIX] "
+    .. pref
+    .. " [SUFFIX] "
+    .. suff
+    .. " [MIDDLE]"
+end
+```
+Reference: [Mistral AI documentation](https://docs.mistral.ai/guides/tokenization/#control-tokens).
