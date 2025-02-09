@@ -50,3 +50,20 @@ prompt = function(pref, suff)
 end
 ```
 Reference: [StarCoder 2 and The Stack v2: The Next Generation](https://arxiv.org/abs/2402.19173)
+
+# [`CodeLlama`](https://github.com/meta-llama/codellama)
+```lua
+prompt = function(pref, suff)
+  local prompt_message = ""
+  local cache_result = vectorcode_cacher.query_from_cache(0)
+  for _, file in ipairs(cache_result) do
+    prompt_message = "<CONTEXT>" .. file.path .. "\n" .. file.document
+  end
+  return prompt_message
+    .. " <PRE> "
+    .. pref
+    .. " <SUF> "
+    .. suff
+    .. " <MID>"
+end
+```
