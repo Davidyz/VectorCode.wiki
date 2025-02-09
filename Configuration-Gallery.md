@@ -20,7 +20,7 @@ prompt = function(pref, suff)
   local prompt_message = ""
   local cache_result = vectorcode_cacher.query_from_cache(0)
   for _, file in ipairs(cache_result) do
-    prompt_message = "<|file_sep|>" .. file.path .. "\n" .. file.document
+    prompt_message = prompt_message .. "<|file_sep|>" .. file.path .. "\n" .. file.document
   end
   return prompt_message
     .. "<|fim_prefix|>"
@@ -39,7 +39,7 @@ prompt = function(pref, suff)
   local prompt_message = ""
   local cache_result = vectorcode_cacher.query_from_cache(0)
   for _, file in ipairs(cache_result) do
-    prompt_message = "<file_sep>" .. file.path .. "\n" .. file.document
+    prompt_message = prompt_message .. "<file_sep>" .. file.path .. "\n" .. file.document
   end
   return prompt_message
     .. "<fim_prefix>"
@@ -57,7 +57,7 @@ prompt = function(pref, suff)
   local prompt_message = ""
   local cache_result = vectorcode_cacher.query_from_cache(0)
   for _, file in ipairs(cache_result) do
-    prompt_message = "<CONTEXT>" .. file.path .. "\n" .. file.document
+    prompt_message = prompt_message .. "<CONTEXT>" .. file.path .. "\n" .. file.document
   end
   return prompt_message
     .. " <PRE> "
