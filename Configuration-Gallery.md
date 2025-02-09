@@ -6,6 +6,14 @@ specifically trained on them.
 
 If you successfully get VectorCode working with a model that is not listed here, feel free to contribute!
 
+> [!NOTE]
+> In a plugin that supports the use of fill-in-middle (FIM) API, there're often
+> separate options/constructors for the prefix and the suffix. We need to
+> disable the suffix option because the prompt template may mess up with the
+> file context. For example, in [minuet-ai](https://github.com/milanglacier/minuet-ai.nvim)'s
+> `openai_fim_compatible` backend, you can do this by setting
+> `provider_options.openai_fim_compatible.template.suffix` to `false`.
+
 # [`Qwen2.5-Coder`](https://huggingface.co/collections/Qwen/qwen25-coder-66eaa22e6f99801bf65b0c2f)
 ```lua
 prompt = function(pref, suff)
@@ -23,3 +31,22 @@ prompt = function(pref, suff)
 end
 ```
 This template also worked for [`DeepSeek-V3`](https://www.deepseek.com/).
+
+# [`StarCoder 2`](https://github.com/bigcode-project/starcoder2)
+
+```lua
+prompt = function(pref, suff)
+  local prompt_message = ""
+  local cache_result = vectorcode_cacher.query_from_cache(0)
+  for _, file in ipairs(cache_result) do
+    prompt_message = "<file_sep>" .. file.path .. "\n" .. file.document
+  end
+  return prompt_message
+    .. "<fim_prefix>"
+    .. pref
+    .. "<fim_suffix>"
+    .. suff
+    .. "<fim_middle>"
+end
+```
+Reference: [StarCoder 2 and The Stack v2: The Next Generation](https://arxiv.org/abs/2402.19173)
