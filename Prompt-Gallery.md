@@ -1,8 +1,21 @@
 This page contains sample prompts that incorporate VectorCode with different LLMs. 
 You may either use these directly or modify them to fit your need. Even if your
-model is not listed here, it might still be worthy trying some of the configs
+model is not listed here, it might still be worthy trying some of the prompts
 because a lot of the LLMs can understand things even if they weren't
 specifically trained on them.
+
+The prompts in this page is tailored for code completion, but the vectorcode
+context section should be reusable for a chat-based use case. I tested in
+completion workloads because code completion is sensitive to input in the sense
+that if the model doesn't understand the prompt properly, it may fail to
+generate codes that are usable as completion results (like Markdown code blocks, 
+etc.). This gives me a (somehow) measurable way to decide whether the model
+properly understood the extra context in the prompt.
+
+The main difference for the prompt construction is that some models use a special token 
+to denote the start of a project context (qwen2.5-coder, Gemini, etc.), and there's no 
+standard for such a token. For models that don't implement such tokens (Codestral, etc.), 
+we may need to write extra prompt to tell the model how to use the extra context.
 
 If you successfully get VectorCode working with a model that is not listed here, feel free to contribute!
 
