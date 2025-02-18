@@ -1,0 +1,96 @@
+This page documents how VectorCode may be used with some other Neovim plugins.
+The integrations are implemented under 
+[`lua/vectorcode/integrations`](https://github.com/Davidyz/VectorCode/tree/main/lua/vectorcode/integrations).
+If you want to customise how vectorcode works with other plugin or try to use it
+with a plugin that is not yet supported, feel free to take a look at the code.
+
+
+<!-- mtoc-start -->
+
+* [milanglacier/minuet-ai.nvim](#milanglacierminuet-ainvim)
+* [olimorris/codecompanion.nvim](#olimorriscodecompanionnvim)
+  * [Slash Command](#slash-command)
+  * [Tool](#tool)
+* [nvim-lualine/lualine.nvim:](#nvim-lualinelualinenvim)
+
+<!-- mtoc-end -->
+
+# [milanglacier/minuet-ai.nvim](https://github.com/milanglacier/minuet-ai.nvim)
+
+See 
+[minuet-ai documentation](https://github.com/milanglacier/minuet-ai.nvim/blob/main/recipes.md#integration-with-vectorcode) 
+and 
+[Prompt Gallery](https://github.com/Davidyz/VectorCode/wiki/Prompt-Gallery) for
+instructions to modify the prompts to use VectorCode context for completion.
+
+# [olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)
+
+## [Slash Command](https://codecompanion.olimorris.dev/usage/chat-buffer/slash-commands.html#using-slash-commands)
+
+The slash command adds the retrieval results in the 
+[async cache](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#cached-asynchronous-api) 
+to the prompt. This works for a buffer that has been 
+[registered](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#quick-start), 
+and provides the LLM with knowledges related to the current file.
+
+```lua
+opts =
+  {
+    -- your other codecompanion configs
+    strategies = {
+      chat = {
+        adapter = "your adapter",
+        slash_commands = {
+          -- add the vectorcode command here.
+          codebase = require("vectorcode.integrations").codecompanion.chat.make_slash_command(),
+        },
+      },
+    },
+  }  
+```
+
+You can pass 
+[`component_cb`](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#make_prompt_componentbufnr-component_cb)
+to the `make_slash_command` function to customise how the retrieval results are
+organised in the prompt.
+
+## [Tool](https://codecompanion.olimorris.dev/usage/chat-buffer/agents.html#how-tools-work)
+
+The tool gives the LLM ability to "ask for what it needs". The LLM will be
+generating a search query. Compared to the [slash command](#slash-command), the tool 
+makes it possible for the LLM to find out about *what you didn't know will be
+useful*.
+
+```lua
+opts =
+  {
+    -- your other codecompanion configs
+    strategies = {
+      chat = {
+        adapter = "your adapter",
+        agents = {
+          tools = {
+            vectorcode = require("vectorcode.integrations").codecompanion.chat.make_tool(),
+          }
+        },
+      },
+    },
+  }  
+```
+
+After this, you can use `@vectorcode` command in the chat buffer, so that the
+LLM will query the codebase using keywords that it feels appropriate. The
+command runs async and may take some time (depending on the size of your indexed
+codebase and the performance of your machine), but there's a `Tool processing ...` 
+virtual text indicator which disappears when the retrieval is complete.
+
+# [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim):
+A `lualine` component that shows the status of the async job and the number of
+cached retrieval results.
+```lua 
+tabline = {
+  lualine_y = {
+    require("vectorcode.integrations").lualine()
+  }
+}
+```
