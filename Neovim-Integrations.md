@@ -84,6 +84,19 @@ command runs async and may take some time (depending on the size of your indexed
 codebase and the performance of your machine), but there's a `Tool processing ...` 
 virtual text indicator which disappears when the retrieval is complete.
 
+The `make_tool` function optionally accepts a table with the following keys to
+configure the tool:
+- `max_num`: integer, the maximum number of files to retrieve. Default: `-1`
+  (unlimited). When set to a positive integer, any excessive documents will be 
+  discarded. This is useful if you want to avoid saturating the context window of 
+  your LLM;
+- `default_num`: integer, the default number of files to retrieve. Default:
+  `10`. The system prompt will ask the LLM to retrieve `default_num` files by
+  default. You can of course ask it to retrieve more or less than this in the
+  chat buffer, but remember that this does not supersede `max_num`.
+
+
+
 # [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim):
 A `lualine` component that shows the status of the async job and the number of
 cached retrieval results.
