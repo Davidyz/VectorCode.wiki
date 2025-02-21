@@ -103,7 +103,10 @@ cached retrieval results.
 ```lua 
 tabline = {
   lualine_y = {
-    require("vectorcode.integrations").lualine()
+    require("vectorcode.integrations").lualine(opts)
   }
 }
 ```
+`opts` is a table with the following configuration option:
+- `show_job_count`: boolean, whether to show the number of running jobs for the
+  buffer. Default: `false`.
