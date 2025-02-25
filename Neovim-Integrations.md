@@ -93,7 +93,10 @@ configure the tool:
 - `default_num`: integer, the default number of files to retrieve. Default:
   `10`. The system prompt will ask the LLM to retrieve `default_num` files by
   default. You can of course ask it to retrieve more or less than this in the
-  chat buffer, but remember that this does not supersede `max_num`.
+  chat buffer, but remember that this does not supersede `max_num`;
+- `include_stderr`: boolean, when set to `false`, the `stderr` content will not 
+  be sent to the LLM. This helps to suppress warnings from the embedding engine
+  (if any), and potentially saves context window. Default: `false`.
 
 
 
