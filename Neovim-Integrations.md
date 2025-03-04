@@ -68,9 +68,10 @@ opts =
     strategies = {
       chat = {
         adapter = "your adapter",
-        agents = {
-          tools = {
-            vectorcode = require("vectorcode.integrations").codecompanion.chat.make_tool(),
+        tools = {
+          vectorcode = {
+            description = "Run VectorCode to retrieve the project context.",
+            callback = require("vectorcode.integrations").codecompanion.chat.make_tool(),
           }
         },
       },
@@ -98,7 +99,10 @@ configure the tool:
   be sent to the LLM. This helps to suppress warnings from the embedding engine
   (if any), and potentially saves context window. Default: `false`.
 
-
+> [!NOTE]
+> The provided snippet for codecompanion tool is intended for codecompanion v13+. 
+> For users using older versions, the same `vectorcode` table works but it need 
+> to be placed at `opts.strategies.chat.agents.tools.vectorcode`.
 
 # [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim):
 A `lualine` component that shows the status of the async job and the number of
