@@ -11,7 +11,8 @@ with a plugin that is not yet supported, feel free to take a look at the code.
 * [olimorris/codecompanion.nvim](#olimorriscodecompanionnvim)
   * [Slash Command](#slash-command)
   * [Tool](#tool)
-* [nvim-lualine/lualine.nvim:](#nvim-lualinelualinenvim)
+* [nvim-lualine/lualine.nvim](#nvim-lualinelualinenvim)
+* [CopilotC-Nvim/CopilotChat.nvim](#copilotc-nvimcopilotchatnvim)
 
 <!-- mtoc-end -->
 
@@ -104,7 +105,7 @@ configure the tool:
 > For users using older versions, the same `vectorcode` table works but it need 
 > to be placed at `opts.strategies.chat.agents.tools.vectorcode`.
 
-# [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim):
+# [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
 A `lualine` component that shows the status of the async job and the number of
 cached retrieval results.
 ```lua 
@@ -117,3 +118,7 @@ tabline = {
 `opts` is a table with the following configuration option:
 - `show_job_count`: boolean, whether to show the number of running jobs for the
   buffer. Default: `false`.
+
+# [CopilotC-Nvim/CopilotChat.nvim](https://github.com/CopilotC-Nvim/CopilotChat.nvim)
+
+See [#9](https://github.com/Davidyz/VectorCode/issues/9).
