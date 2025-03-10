@@ -121,4 +121,72 @@ tabline = {
 
 # [CopilotC-Nvim/CopilotChat.nvim](https://github.com/CopilotC-Nvim/CopilotChat.nvim)
 
-See [#9](https://github.com/Davidyz/VectorCode/issues/9).
+[CopilotC-Nvim/CopilotChat.nvim](https://github.com/CopilotC-Nvim/CopilotChat.nvim) is a Neovim plugin that provides an interface to GitHub Copilot Chat. VectorCode integration enriches the conversations by providing relevant repository context.
+
+#### Setup
+
+VectorCode offers a dedicated integration with CopilotChat.nvim that provides contextual information about your codebase to enhance Copilot's responses. Add this to your CopilotChat configuration:
+
+```lua
+local vectorcode_ctx = require('vectorcode.integrations.copilotchat').make_context_provider({
+  prompt_header = "Here are relevant files from the repository:", -- Customize header text
+  prompt_footer = "\nConsider this context when answering:", -- Customize footer text
+  skip_empty = true, -- Skip adding context when no files are retrieved
+})
+
+require('CopilotChat').setup({
+  -- Your other CopilotChat options...
+
+  contexts = {
+    -- Add the VectorCode context provider
+    vectorcode = vectorcode_ctx,
+  },
+
+  -- Enable VectorCode context in your prompts
+  prompts = {
+    Explain = {
+      prompt = "Explain the following code in detail:\n$input",
+      context = {"selection", "vectorcode"}, -- Add vectorcode to the context
+    },
+    -- Other prompts...
+  }
+})
+```
+
+#### Configuration Options
+
+The `make_context_provider` function accepts these options:
+
+- `prompt_header`: Text that appears before the code context (default: "The following are relevant files from the repository. Use them as extra context for helping with code completion and understanding:")
+- `prompt_footer`: Text that appears after the code context (default: "\nExplain and provide a strategy with examples about: \n")
+- `skip_empty`: Whether to skip adding context when no files are retrieved (default: true)
+- `format_file`: A function that formats each retrieved file (takes a file result object and returns formatted string)
+
+#### Usage Tips
+
+1. Register your buffers with VectorCode (`:VectorCode register`) to enable context fetching
+2. Create different prompt templates with or without VectorCode context depending on your needs
+3. For large codebases, consider adjusting the number of retrieved documents using `n_query` when registering buffers
+
+#### Performance Optimization
+
+The integration includes caching to avoid sending duplicate context to the LLM, which helps reduce token usage when asking multiple questions about the same codebase.
+
+#### Using with Sticky Prompts
+
+You can configure VectorCode to be part of your sticky prompts, ensuring every conversation includes relevant codebase context automatically:
+
+```lua
+require('CopilotChat').setup({
+  -- Your other CopilotChat options...
+
+  sticky = {
+    "Using the model $claude-3.7-sonnet-thought",
+    "#vectorcode", -- Automatically includes repository context in every conversation
+  },
+})
+```
+
+This configuration will include both the model specification and repository context in every conversation with CopilotChat.
+
+---
