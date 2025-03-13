@@ -13,6 +13,11 @@ with a plugin that is not yet supported, feel free to take a look at the code.
   * [Tool](#tool)
 * [nvim-lualine/lualine.nvim](#nvim-lualinelualinenvim)
 * [CopilotC-Nvim/CopilotChat.nvim](#copilotc-nvimcopilotchatnvim)
+  * [Setup](#setup)
+    * [Configuration Options](#configuration-options)
+      * [Usage Tips](#usage-tips)
+      * [Performance Optimization](#performance-optimization)
+      * [Using with Sticky Prompts](#using-with-sticky-prompts)
 
 <!-- mtoc-end -->
 
@@ -57,6 +62,8 @@ organised in the prompt.
 
 ## [Tool](https://codecompanion.olimorris.dev/usage/chat-buffer/agents.html#how-tools-work)
 
+> The tool feature requires CodeCompanion.nvim v13.5.0 or above.
+
 The tool gives the LLM ability to "ask for what it needs". The LLM will be
 generating a search query. Compared to the [slash command](#slash-command), the tool 
 makes it possible for the LLM to find out about *what you didn't know will be
@@ -98,12 +105,11 @@ configure the tool:
   chat buffer, but remember that this does not supersede `max_num`;
 - `include_stderr`: boolean, when set to `false`, the `stderr` content will not 
   be sent to the LLM. This helps to suppress warnings from the embedding engine
-  (if any), and potentially saves context window. Default: `false`.
+  (if any), and potentially saves context window. Default: `false`;
+- `use_lsp`: whether to use the LSP backend to run the queries. Default:
+  `true` if `async_backend` is set to `"lsp"` in `setup()`. Otherwise, it'll be 
+  `false`.
 
-> [!NOTE]
-> The provided snippet for codecompanion tool is intended for codecompanion v13+. 
-> For users using older versions, the same `vectorcode` table works but it need 
-> to be placed at `opts.strategies.chat.agents.tools.vectorcode`.
 
 # [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
 A `lualine` component that shows the status of the async job and the number of
