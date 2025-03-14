@@ -108,7 +108,9 @@ configure the tool:
   (if any), and potentially saves context window. Default: `false`;
 - `use_lsp`: whether to use the LSP backend to run the queries. Default:
   `true` if `async_backend` is set to `"lsp"` in `setup()`. Otherwise, it'll be 
-  `false`.
+  `false`;
+- `auto_submit`: `{strint:boolean}`, whether to automatically submit when a tool call is
+  ready. Default: `{ls=false, query=false}`.
 
 
 # [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
