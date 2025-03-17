@@ -18,10 +18,17 @@ with a plugin that is not yet supported, feel free to take a look at the code.
       * [Usage Tips](#usage-tips)
       * [Performance Optimization](#performance-optimization)
       * [Using with Sticky Prompts](#using-with-sticky-prompts)
+* [fidget.nvim](#fidgetnvim)
 
 <!-- mtoc-end -->
 
 # [milanglacier/minuet-ai.nvim](https://github.com/milanglacier/minuet-ai.nvim)
+
+It's recommended to use the 
+[aysnc caching API](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#cached-asynchronous-api) 
+with minuet-ai because this helps reduce unnecessary query calls. 
+The buffer usually doesn't change very significantly, between edits/keystrokes,
+so there's no point to retrieving for every completion requests.
 
 See 
 [minuet-ai documentation](https://github.com/milanglacier/minuet-ai.nvim/blob/main/recipes.md#integration-with-vectorcode) 
@@ -109,7 +116,7 @@ configure the tool:
 - `use_lsp`: whether to use the LSP backend to run the queries. Default:
   `true` if `async_backend` is set to `"lsp"` in `setup()`. Otherwise, it'll be 
   `false`;
-- `auto_submit`: `{strint:boolean}`, whether to automatically submit when a tool call is
+- `auto_submit`: `{string:boolean}`, whether to automatically submit when a tool call is
   ready. Default: `{ls=false, query=false}`.
 
 
@@ -198,3 +205,11 @@ require('CopilotChat').setup({
 This configuration will include both the model specification and repository context in every conversation with CopilotChat.
 
 ---
+
+# [fidget.nvim](https://github.com/j-hui/fidget.nvim)
+
+If you're using 
+[LSP
+mode](https://github.com/Davidyz/VectorCode/blob/main/docs/cli.md#lsp-mode), 
+there will be a notification when there's a pending request for queries. As long
+as the LSP backend is working, no special configuration is needed for this.
