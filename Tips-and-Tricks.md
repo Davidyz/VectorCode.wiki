@@ -2,6 +2,26 @@
 
 # CLI
 
+## Embedding & Reranking
+
+The quality of the embeddings plays an important role on the quality of the
+query results. However, just like LLMs, you also have to compromise between
+inference cost and quality of output. The default embedding model for this
+project is 
+[all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). 
+It offers a good balance between inference time and quality. However, if you're
+working on a capable machine, you may explore 
+[sentence transformers documentation](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html)
+for more models that will work right away with VectorCode. You can also use 
+[other embedding functions from chromadb](https://docs.trychroma.com/docs/embeddings/embedding-functions) 
+to connect to cloud-hosted embedding providers, which will very likely offer
+much more complex models, but at the cost of privacy.
+
+Rerankers will compare query result candidates against your search queries and
+determine which chunks are the best. If you're experiencing poor quality output,
+you may also find it helpful to try some of the rerankers (cross encoders) from
+[their documentation](https://www.sbert.net/docs/cross_encoder/pretrained_models.html).
+
 ## Collection Parameters
 
 _Collections_ is the abstraction layer of _repositories_ in the vector database (and
