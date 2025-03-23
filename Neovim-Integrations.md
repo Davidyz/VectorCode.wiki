@@ -120,8 +120,12 @@ configure the tool:
 - `use_lsp`: whether to use the LSP backend to run the queries. Default:
   `true` if `async_backend` is set to `"lsp"` in `setup()`. Otherwise, it'll be 
   `false`;
-- `auto_submit`: `{string:boolean}`, whether to automatically submit when a tool call is
-  ready. Default: `{ls=false, query=false}`.
+- `auto_submit`: `{string:boolean}`, whether to automatically submit the result of 
+  a command execution when a tool call is ready. The keys are the command type 
+  (`query` or `ls`) and the values are booleans. Setting the value to `true` will 
+  block user input when CodeCompanion.nvim is running the tool. The result will 
+  then be automatically be submitted when the tool finishes, and the chat will 
+  be unblocked after the LLM response. Default: `{ ls = false, query = false }`.
 
 
 # [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
