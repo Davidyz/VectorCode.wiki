@@ -5,6 +5,10 @@ If you want to customise how vectorcode works with other plugin or try to use it
 with a plugin that is not yet supported, feel free to take a look at the code.
 
 
+> This page is updated alongside the `main` branch of VectorCode. Some features
+> may not be in the release yet, but if it's documented here, you can expect it 
+> to be in the release in in a few days.
+
 <!-- mtoc-start -->
 
 * [milanglacier/minuet-ai.nvim](#milanglacierminuet-ainvim)
