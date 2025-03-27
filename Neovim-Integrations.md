@@ -142,6 +142,30 @@ tabline = {
 - `show_job_count`: boolean, whether to show the number of running jobs for the
   buffer. Default: `false`.
 
+This will, however, start VectorCode when lualine starts (which usually means
+when neovim starts). If this bothers you, you can use the following
+snippet:
+```lua
+tabline = {
+  lualine_y = {
+    {
+      function()
+        return require("vectorcode.integrations").lualine(opts)[1]()
+      end,
+      cond = function()
+        if package.loaded["vectorcode"] == nil then
+          return false
+        else
+          return require("vectorcode.integrations").lualine(opts).cond()
+        end
+      end,
+    },
+  }
+}
+```
+This will further delay the loading of VectorCode to the moment you (or one of
+your plugins that actually retrieves context from VectorCode) load VectorCode.
+
 # [CopilotC-Nvim/CopilotChat.nvim](https://github.com/CopilotC-Nvim/CopilotChat.nvim)
 
 [CopilotC-Nvim/CopilotChat.nvim](https://github.com/CopilotC-Nvim/CopilotChat.nvim) is a Neovim plugin that provides an interface to GitHub Copilot Chat. VectorCode integration enriches the conversations by providing relevant repository context.
