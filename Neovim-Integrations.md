@@ -23,6 +23,7 @@ with a plugin that is not yet supported, feel free to take a look at the code.
       * [Performance Optimization](#performance-optimization)
       * [Using with Sticky Prompts](#using-with-sticky-prompts)
 * [fidget.nvim](#fidgetnvim)
+* [Model Context Protocol (MCP)](#model-context-protocol-mcp)
 
 <!-- mtoc-end -->
 
@@ -245,3 +246,20 @@ If you're using
 mode](https://github.com/Davidyz/VectorCode/blob/main/docs/cli.md#lsp-mode), 
 there will be a notification when there's a pending request for queries. As long
 as the LSP backend is working, no special configuration is needed for this.
+
+# Model Context Protocol (MCP)
+
+The Python package contains an optional `mcp` dependency group. After installing
+this, you can use the MCP server with any MCP client. For example, to use it
+with [mcphub.nvim](https://github.com/ravitemer/mcphub.nvim), simply add this
+server in the JSON config:
+```json
+{
+  "mcpServers": {
+    "vectorcode-mcp-server": {
+      "command": "vectorcode-mcp-server",
+      "args": []
+    }
+  }
+}
+```
