@@ -88,3 +88,38 @@ backend](https://github.com/Davidyz/VectorCode/blob/main/docs/cli.md#lsp-mode),
 which keeps a process running alongside the editor. This avoids the re-importing
 of libraries, and hence accelerates the query. This applies to async caching,
 the CodeCompanion.nvim tool and the CopilotChat context provider.
+
+# Miscs
+
+## Git Hooks
+
+For VectorCode to work nicely, you need to make sure the embeddings in the
+database are up-to-date. Here's how I do it for the 
+[VectorCode repository](https://github.com/Davidyz/VectorCode):
+
+- Create 
+  [`.vectorcode/vectorcode.include` and `.vectorcode/vectorcode.exclude` files](https://github.com/Davidyz/VectorCode/tree/main/.vectorcode) 
+  to mark files that I want to include and exclude in the embeddings. They
+  follow the same syntax as the `.gitignore` files. See more about how the 2
+  specs work [here](https://github.com/Davidyz/VectorCode/blob/main/docs/cli.md#vectorising-your-code);
+- Run `vectorcode vectorise` from the CLI manually at least once so that files 
+  matched by `.vectorcode/vectorcode.include` can be vectorised. I only do this
+  when setting up VectorCode for a new project;
+- Add the following pre-commit hook:
+    ```sh
+    diff_files=$(git diff --cached --name-only)
+    [ -z "$diff_files" ] || vectorcode vectorise $diff_files
+    ```
+This triggers `vectorcode vectorise` on files that you modified in the commit.
+- If you're working with different branches, add the following post-checkout 
+  hook:
+    ```sh
+    files=$(git diff --name-only "$1" "$2")
+    [ -z "$files" ] || vectorcode vectorise $files
+    ```
+  
+  This triggers `vectorcode vectorise` on files that are changed followed by a
+  `checkout` (which also includes `merge`, `rebase`, etc.).
+
+The above git hooks help maintain the embeddings in the database up-to-date and
+reflect the latest status of your codebase.
