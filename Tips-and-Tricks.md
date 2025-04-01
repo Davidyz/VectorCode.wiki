@@ -123,3 +123,24 @@ This triggers `vectorcode vectorise` on files that you modified in the commit.
 
 The above git hooks help maintain the embeddings in the database up-to-date and
 reflect the latest status of your codebase.
+
+## Commands Hang Forever
+
+The default embedding engine uses the sentence transformers library, which uses
+[transformers](https://huggingface.co/docs/transformers/en/index) behind the
+scene. This could cause the command to hang forever if you don't have steady
+access to huggingface. To fix this, make sure you pass `HTTP_PROXY` and/or
+`HTTPS_PROXY` environment variables when you run the command from CLI or start
+the LSP/MCP server.
+
+For example, when using the LSP mode in neovim, you can use the following
+snippet to make sure that your `HTTP_PROXY` and `HTTPS_PROXY` variables are
+passed to the subprocess that runs the LSP:
+```lua
+vim.lsp.config("vectorcode_server", {
+  cmd_env = {
+    HTTP_PROXY = os.getenv("HTTP_PROXY"),
+    HTTPS_PROXY = os.getenv("HTTPS_PROXY"),
+  },
+})
+```
