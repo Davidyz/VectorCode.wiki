@@ -63,7 +63,7 @@ end
 ```
 Reference: [DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence](https://arxiv.org/abs/2406.11931)
 
-# [`Gemini`]()
+# [`Gemini`/`Gemma`]()
 ```lua
 prompt = function(pref, suff)
   local prompt_message = ([[Perform fill-in-middle from the following snippet of a %s code. Respond with only the filled-in code.]]):format(vim.bo.filetype)
