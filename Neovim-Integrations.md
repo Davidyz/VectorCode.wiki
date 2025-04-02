@@ -126,7 +126,9 @@ configure the tool:
   (`query` or `ls`) and the values are booleans. Setting the value to `true` will 
   block user input when CodeCompanion.nvim is running the tool. The result will 
   then be automatically be submitted when the tool finishes, and the chat will 
-  be unblocked after the LLM response. Default: `{ ls = false, query = false }`.
+  be unblocked after the LLM response. Default: `{ ls = false, query = false }`;
+- `ls_on_start`: boolean (default `false`), when set to `true`, the tool will
+  call `vectorcode ls` and send a list of indexed projects to the LLM.
 
 
 # [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
