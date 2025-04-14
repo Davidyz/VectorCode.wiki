@@ -128,7 +128,12 @@ configure the tool:
   then be automatically be submitted when the tool finishes, and the chat will 
   be unblocked after the LLM response. Default: `{ ls = false, query = false }`;
 - `ls_on_start`: boolean (default `false`), when set to `true`, the tool will
-  call `vectorcode ls` and send a list of indexed projects to the LLM.
+  call `vectorcode ls` and send a list of indexed projects to the LLM;
+- `no_duplicate`: boolean, whether the query calls should use the `--exclude`
+  flag to exclude files that has been retrieved and provided in the previous
+  turns of the current chat. This helps saving tokens and increase the chance of
+  retrieving the correct files when the previous retrievals fail to do so.
+  Default: `true`.
 
 
 # [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
