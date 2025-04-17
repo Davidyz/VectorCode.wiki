@@ -11,6 +11,8 @@ with a plugin that is not yet supported, feel free to take a look at the code.
 
 <!-- mtoc-start -->
 
+* [General Tips](#general-tips)
+  * [Lazy Loading](#lazy-loading)
 * [milanglacier/minuet-ai.nvim](#milanglacierminuet-ainvim)
 * [olimorris/codecompanion.nvim](#olimorriscodecompanionnvim)
   * [Slash Command](#slash-command)
@@ -26,6 +28,29 @@ with a plugin that is not yet supported, feel free to take a look at the code.
 * [Model Context Protocol (MCP)](#model-context-protocol-mcp)
 
 <!-- mtoc-end -->
+
+# General Tips
+
+## Lazy Loading
+When you call VectorCode APIs or integration functions as a part of another 
+plugin's configuration, it's important to make sure that VectorCode is loaded
+BEFORE the plugin you're trying to use. 
+
+For example, in [lazy.nvim](https://github.com/folke/lazy.nvim), it's not
+sufficient to simply add VectorCode as a dependency. You'd also wrap the `opts`
+table in a function:
+```lua
+{
+  "olimorris/codecompanion.nvim",
+  opts = function()
+    return your_opts_here
+  end
+}
+```
+If you pass a table, instead of a function, as the value for the `opts` key,
+neovim will try to load the VectorCode components immediately on startup 
+(potentially even before the plugin is added to the 
+[`rtp`](https://neovim.io/doc/user/options.html#'runtimepath')).
 
 # [milanglacier/minuet-ai.nvim](https://github.com/milanglacier/minuet-ai.nvim)
 
