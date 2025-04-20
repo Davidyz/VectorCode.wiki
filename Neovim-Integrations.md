@@ -15,8 +15,8 @@ with a plugin that is not yet supported, feel free to take a look at the code.
   * [Lazy Loading](#lazy-loading)
 * [milanglacier/minuet-ai.nvim](#milanglacierminuet-ainvim)
 * [olimorris/codecompanion.nvim](#olimorriscodecompanionnvim)
-  * [Slash Command](#slash-command)
   * [Tool](#tool)
+  * [Slash Command](#slash-command)
 * [nvim-lualine/lualine.nvim](#nvim-lualinelualinenvim)
 * [CopilotC-Nvim/CopilotChat.nvim](#copilotc-nvimcopilotchatnvim)
   * [Setup](#setup)
@@ -68,35 +68,6 @@ instructions to modify the prompts to use VectorCode context for completion.
 
 # [olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)
 
-## [Slash Command](https://codecompanion.olimorris.dev/usage/chat-buffer/slash-commands.html#using-slash-commands)
-
-The slash command adds the retrieval results in the 
-[async cache](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#cached-asynchronous-api) 
-to the prompt. This works for a buffer that has been 
-[registered](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#quick-start), 
-and provides the LLM with knowledges related to the current file.
-
-```lua
-opts =
-  {
-    -- your other codecompanion configs
-    strategies = {
-      chat = {
-        adapter = "your adapter",
-        slash_commands = {
-          -- add the vectorcode command here.
-          codebase = require("vectorcode.integrations").codecompanion.chat.make_slash_command(),
-        },
-      },
-    },
-  }  
-```
-
-You can pass 
-[`component_cb`](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#make_prompt_componentbufnr-component_cb)
-to the `make_slash_command` function to customise how the retrieval results are
-organised in the prompt.
-
 ## [Tool](https://codecompanion.olimorris.dev/usage/chat-buffer/agents.html#how-tools-work)
 
 > The tool feature requires CodeCompanion.nvim v13.5.0 or above.
@@ -116,7 +87,9 @@ opts =
         tools = {
           vectorcode = {
             description = "Run VectorCode to retrieve the project context.",
-            callback = require("vectorcode.integrations").codecompanion.chat.make_tool(),
+            callback = require("vectorcode.integrations").codecompanion.chat.make_tool({
+              -- your options goes here
+            }),
           }
         },
       },
@@ -129,6 +102,24 @@ LLM will query the codebase using keywords that it feels appropriate. The
 command runs async and may take some time (depending on the size of your indexed
 codebase and the performance of your machine), but there's a `Tool processing ...` 
 virtual text indicator which disappears when the retrieval is complete.
+
+This tool gives the LLM access to (the equivalent of) the `ls` and `query`
+command. The former allows it to see the indexed projects, and the later allows
+it to query from a specific project (defaults to the current project root,
+marked by `.vectorcode` or `.git`). 
+
+Depending on the intelligence of the model, you may need to tell it to use the
+tool: `using the @vectorcode tool to retrieve 5 files from the repo, explain
+how reranker works in this project`.
+
+You can also tell the LLM to query from another project (given that it's been
+indexed), as long as the LLM is given the project root for that repo.
+Some LLM may be reluctant to call the `ls` command for a list of projects. 
+In this case, you can tell it to "use the `ls` command to see other
+projects" or set the `ls_on_start` option to `true` so that it sees a list of
+indexed projects when it's given this tool. You can also just manually type the
+path to the project in the prompt, if you don't want to send a list of your local 
+projects to the LLM provider for privacy concerns.
 
 The `make_tool` function optionally accepts a table with the following keys to
 configure the tool:
@@ -159,6 +150,35 @@ configure the tool:
   turns of the current chat. This helps saving tokens and increase the chance of
   retrieving the correct files when the previous retrievals fail to do so.
   Default: `true`.
+
+## [Slash Command](https://codecompanion.olimorris.dev/usage/chat-buffer/slash-commands.html#using-slash-commands)
+
+The slash command adds the retrieval results in the 
+[async cache](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#cached-asynchronous-api) 
+to the prompt. This works for a buffer that has been 
+[registered](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#quick-start), 
+and provides the LLM with knowledges related to the current file.
+
+```lua
+opts =
+  {
+    -- your other codecompanion configs
+    strategies = {
+      chat = {
+        adapter = "your adapter",
+        slash_commands = {
+          -- add the vectorcode command here.
+          codebase = require("vectorcode.integrations").codecompanion.chat.make_slash_command(),
+        },
+      },
+    },
+  }  
+```
+
+You can pass 
+[`component_cb`](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#make_prompt_componentbufnr-component_cb)
+to the `make_slash_command` function to customise how the retrieval results are
+organised in the prompt.
 
 
 # [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
