@@ -70,6 +70,8 @@ instructions to modify the prompts to use VectorCode context for completion.
 
 ## [Tool](https://codecompanion.olimorris.dev/usage/chat-buffer/agents.html#how-tools-work)
 
+![](https://github.com/Davidyz/VectorCode/blob/main/images/codecompanion_chat.png?raw=true)
+
 > The tool feature requires CodeCompanion.nvim v13.5.0 or above.
 
 The tool gives the LLM ability to "ask for what it needs". The LLM will be
