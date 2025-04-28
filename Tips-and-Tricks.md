@@ -93,6 +93,10 @@ the CodeCompanion.nvim tool and the CopilotChat context provider.
 
 ## Git Hooks
 
+> [!NOTE]
+> If you're using VectorCode > 0.5.9, you can achieve this by using 
+> [`vectorcode hooks`](https://github.com/Davidyz/VectorCode/blob/main/docs/cli.md#git-hooks).
+
 For VectorCode to work nicely, you need to make sure the embeddings in the
 database are up-to-date. Here's how I do it for the 
 [VectorCode repository](https://github.com/Davidyz/VectorCode):
