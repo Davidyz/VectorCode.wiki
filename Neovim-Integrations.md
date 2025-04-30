@@ -15,8 +15,10 @@ with a plugin that is not yet supported, feel free to take a look at the code.
   * [Lazy Loading](#lazy-loading)
 * [milanglacier/minuet-ai.nvim](#milanglacierminuet-ainvim)
 * [olimorris/codecompanion.nvim](#olimorriscodecompanionnvim)
-  * [Tool](#tool)
-  * [Slash Command](#slash-command)
+  * [Registering via Extension](#registering-via-extension)
+  * [Manual Registration](#manual-registration)
+    * [Tool](#tool)
+    * [Slash Command](#slash-command)
 * [nvim-lualine/lualine.nvim](#nvim-lualinelualinenvim)
 * [CopilotC-Nvim/CopilotChat.nvim](#copilotc-nvimcopilotchatnvim)
   * [Setup](#setup)
@@ -68,9 +70,45 @@ instructions to modify the prompts to use VectorCode context for completion.
 
 # [olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)
 
-## [Tool](https://codecompanion.olimorris.dev/usage/chat-buffer/agents.html#how-tools-work)
-
 ![](https://github.com/Davidyz/VectorCode/blob/main/images/codecompanion_chat.png?raw=true)
+
+## Registering via Extension
+
+Since codecompanion.nvim v15.0.0, you can use the `extension` field to easily
+register both VectorCode tool and slash command. This also works if you're on
+[`has-xml-tools`](https://github.com/olimorris/codecompanion.nvim/tree/has-xml-tools) 
+branch.
+
+```lua
+opts = {
+  extensions = {
+    vectorcode = {
+      opts = { add_tool = true, add_slash_command = true, tool_opts = {} },
+    },
+  }
+}
+```
+
+This will register both VectorCode tool and slash command to codecompanion. The
+tool gives the LLM the ability to ask what it needs from VectorCode, and the
+slash command sends the 
+[async cache](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#cached-asynchronous-api) 
+to the LLM as extra context.
+
+The tool is named `@vectorcode` and the slash command is named `/vectorcode`. If
+you wish to rename them, set the value of `add_tool` or `add_slash_command` to a
+string of whatever you want to name your tool/command. 
+
+The `tool_opts` will be passed to the `make_tool` function for customisation.
+See the [Tool](#tool) section for instructions to configure the tool.
+
+## Manual Registration
+
+If you're on an older release of codecompanion, you'll need to manually register
+the tool and/or the slash command.
+
+### [Tool](https://codecompanion.olimorris.dev/usage/chat-buffer/agents.html#how-tools-work)
+
 
 > The tool feature requires CodeCompanion.nvim v13.5.0 or above.
 
@@ -153,7 +191,7 @@ configure the tool:
   retrieving the correct files when the previous retrievals fail to do so.
   Default: `true`.
 
-## [Slash Command](https://codecompanion.olimorris.dev/usage/chat-buffer/slash-commands.html#using-slash-commands)
+### [Slash Command](https://codecompanion.olimorris.dev/usage/chat-buffer/slash-commands.html#using-slash-commands)
 
 The slash command adds the retrieval results in the 
 [async cache](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#cached-asynchronous-api) 
