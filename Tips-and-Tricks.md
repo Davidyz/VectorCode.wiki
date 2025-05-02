@@ -109,21 +109,11 @@ database are up-to-date. Here's how I do it for the
 - Run `vectorcode vectorise` from the CLI manually at least once so that files 
   matched by `.vectorcode/vectorcode.include` can be vectorised. I only do this
   when setting up VectorCode for a new project;
-- Add the following pre-commit hook:
-    ```sh
-    diff_files=$(git diff --cached --name-only)
-    [ -z "$diff_files" ] || vectorcode vectorise $diff_files
-    ```
-This triggers `vectorcode vectorise` on files that you modified in the commit.
-- If you're working with different branches, add the following post-checkout 
-  hook:
-    ```sh
-    files=$(git diff --name-only "$1" "$2")
-    [ -z "$files" ] || vectorcode vectorise $files
-    ```
-  
-  This triggers `vectorcode vectorise` on files that are changed followed by a
-  `checkout` (which also includes `merge`, `rebase`, etc.).
+- Run 
+  [`vectorcode hooks`](https://github.com/Davidyz/VectorCode/blob/main/docs/cli.md#git-hooks)
+  that adds 2 git hooks (pre-commit and post-checkout) to the current git repo. 
+  They triggers `vectorcode vectorise` on files that are changed followed by a
+  `checkout` (which also includes `merge`, `rebase`, etc.) or in a commit.
 
 The above git hooks help maintain the embeddings in the database up-to-date and
 reflect the latest status of your codebase.
