@@ -1,0 +1,24 @@
+# Default CLI Configuration
+
+```json5
+// ~/.config/vectorcode/config.json
+{
+  "host": "127.0.0.1",
+  "port": 8000,
+  "embedding_function": "SentenceTransformerEmbeddingFunction",
+  "embedding_params": {},
+  "db_path": "~/.local/share/vectorcode/chromadb/",
+  "db_log_path": "~/.local/share/vectorcode/",
+  "db_settings": null,
+  "chunk_size": 2500,
+  "overlap_ratio": 0.2,
+  "query_multiplier": -1,
+  "reranker": "CrossEncoderReranker",
+  "reranker_params": {
+    "model_name_or_path": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  },
+  "hnsw": {},
+  "chunk_filters": {},
+  "encoding": "utf8"
+}
+```
