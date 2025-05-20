@@ -1,7 +1,7 @@
 # Default CLI Configuration
 
 ```json5
-// ~/.config/vectorcode/config.json
+// ~/.config/vectorcode/config.json5
 {
   // "host": "127.0.0.1", // before 0.6.8
   // "port": 8000, // before 0.6.8
