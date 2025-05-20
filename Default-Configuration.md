@@ -3,9 +3,9 @@
 ```json5
 // ~/.config/vectorcode/config.json
 {
-  "host": "127.0.0.1", // Not needed if using db_url
-  "port": 8000, // Not needed if using db_url
-  "db_url": "http://127.0.0.1:8000",
+  // "host": "127.0.0.1", // before 0.6.8
+  // "port": 8000, // before 0.6.8
+  "db_url": "http://127.0.0.1:8000", // since 0.6.8
   "embedding_function": "SentenceTransformerEmbeddingFunction",
   "embedding_params": {},
   "db_path": "~/.local/share/vectorcode/chromadb/",
