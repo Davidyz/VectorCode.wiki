@@ -18,7 +18,9 @@
   "reranker_params": {
     "model_name_or_path": "cross-encoder/ms-marco-MiniLM-L-6-v2"
   },
-  "hnsw": {},
+  "hnsw": {
+    "hnsw:M": 64
+  },
   "chunk_filters": {},
   "encoding": "utf8"
 }
