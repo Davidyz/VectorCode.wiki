@@ -83,7 +83,21 @@ branch.
 opts = {
   extensions = {
     vectorcode = {
-      opts = { add_tool = true, add_slash_command = true, tool_opts = {} },
+      opts = { 
+        add_tool = true, 
+        add_slash_command = true, 
+        ---@type VectorCode.CodeCompanion.ToolOpts
+        tool_opts = {
+          max_num = { chunk = -1, document = -1 },
+          default_num = { chunk = 50, document = 10 },
+          include_stderr = false,
+          use_lsp = false,
+          auto_submit = { ls = false, query = false },
+          ls_on_start = false,
+          no_duplicate = true,
+          chunk_mode = false,
+        } 
+      },
     },
   }
 }
@@ -95,9 +109,7 @@ slash command sends the
 [async cache](https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md#cached-asynchronous-api) 
 to the LLM as extra context.
 
-The tool is named `@vectorcode` and the slash command is named `/vectorcode`. If
-you wish to rename them, set the value of `add_tool` or `add_slash_command` to a
-string of whatever you want to name your tool/command. 
+The tool is named `@vectorcode` and the slash command is named `/vectorcode`.
 
 The `tool_opts` will be passed to the `make_tool` function for customisation.
 See the [Tool](#tool) section for instructions to configure the tool.
@@ -109,8 +121,7 @@ the tool and/or the slash command.
 
 ### [Tool](https://codecompanion.olimorris.dev/usage/chat-buffer/agents.html#how-tools-work)
 
-
-> The tool feature requires CodeCompanion.nvim v13.5.0 or above.
+> The tool feature requires CodeCompanion.nvim v13.5.0 or above. 
 
 The tool gives the LLM ability to "ask for what it needs". The LLM will be
 generating a search query. Compared to the [slash command](#slash-command), the tool 
@@ -127,9 +138,12 @@ opts =
         tools = {
           vectorcode = {
             description = "Run VectorCode to retrieve the project context.",
-            callback = require("vectorcode.integrations").codecompanion.chat.make_tool({
-              -- your options goes here
-            }),
+            callback = require("vectorcode.integrations").codecompanion.chat.make_tool(
+              ---@type VectorCode.CodeCompanion.ToolOpts
+              {
+                -- your options goes here
+              }
+            ),
           }
         },
       },
