@@ -107,6 +107,13 @@ opts = {
             use_lsp = false,
             no_duplicate = true,
             chunk_mode = false,
+            ---@type VectorCode.CodeCompanion.SummariseOpts
+            summarise = {
+              ---@type boolean|(fun(chat: CodeCompanion.Chat, results: VectorCode.QueryResult[]):boolean)|nil
+              enabled = false,
+              adapter = nil,
+              query_augmented = true,
+            }
           }
         } 
       },
@@ -141,8 +148,26 @@ The `query` tool contains the following extra config options:
   that has been retrieved and provided in the previous turns of the current chat. 
   This helps saving tokens and increase the chance of retrieving the correct files 
   when the previous retrievals fail to do so. Default: `true`.
-  > This feature doesn't play very nicely with `chunk_mode=true`. It'll be
-  > addressed in future updates.
+- `summarise`: optional summarisation for the retrieval results. This is a table
+  with the following keys:
+  - `enabled`: This can either be a boolean that toggles summarisation on/off
+    completely, or a function that accepts the `CodeCompanion.Chat` object and
+    the raw query results as the 2 paramters and returns a boolean. When it's
+    the later, it'll be evaluated for every tool call. This allows you to write
+    some custom logic to dynamically turn summarisation on and off. _When the
+    summarisation is enabled, but you find the summaries not informative enough, 
+    you can tell the LLM to disable the summarisation during the chat so that it
+    sees the raw information_;
+  - `adapter`: See [CodeCompanion documentation](https://codecompanion.olimorris.dev/configuration/adapters.html#configuring-adapters).
+    When not provided, it'll use the chat adapter;
+  - `system_prompt`: When set to a string, this will be used as the system
+    prompt for the summarisation model. When set to a function, it'll be called
+    with the default system prompt as the only parameter, and it should return
+    a string that will be used as a system prompt. This allows you to
+    append/prepend things to the default system prompt;
+  - `query_augmented`: boolean, whether the system prompt should contain the
+    query so that when the LLM decide what information to include, it _may_ be
+    able to avoid omitting stuff related to query.
 
 # [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
 A `lualine` component that shows the status of the async job and the number of
