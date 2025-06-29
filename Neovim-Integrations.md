@@ -24,6 +24,7 @@ with a plugin that is not yet supported, feel free to take a look at the code.
       * [Using with Sticky Prompts](#using-with-sticky-prompts)
 * [fidget.nvim](#fidgetnvim)
 * [Model Context Protocol (MCP)](#model-context-protocol-mcp)
+* [heirline.nvim](#heirlinenvim)
 
 <!-- mtoc-end -->
 
@@ -302,4 +303,17 @@ server in the JSON config:
     }
   }
 }
+```
+
+# [heirline.nvim](https://github.com/rebelot/heirline.nvim)
+
+A heirline component is available as:
+```lua
+local vectorcode_component = require("vectorcode.integrations").heirline({ 
+  show_job_count = true,
+  component_opts = {
+    -- put other field of the components here.
+    -- they'll be merged into the final component.
+  },
+})
 ```
