@@ -71,13 +71,17 @@ instructions to modify the prompts to use VectorCode context for completion.
 
 The following requires VectorCode 0.7+ and a recent version of CodeCompanion.nvim.
 
-The CodeCompanion extension will register the following 3 tools:
+The CodeCompanion extension will register the following 5 tools:
 - `@vectorcode_ls`: an equivalent of `vectorcode ls` command;
 - `@vectorcode_query`: an equivalent of `vectorcode query` command;
-- `@vectorcode_vectorise`: an equivalent of `vectorcode vectorise` command.
+- `@vectorcode_vectorise`: an equivalent of `vectorcode vectorise` command;
+- `@vectorcode_files_ls`: an equivalent of `vectorcode files ls` command;
+- `@vectorcode_files_rm`: an equivalent of `vectorcode files rm` command.
 
-By default, it'll also create a tool group called `@vectorcode_group`, which
-allows you to add all 3 tools (and optional `extras`) to the chat at once.
+By default, it'll also create a tool group called `@vectorcode_toolbox`, which
+contains the `vectorcode_ls`, `vectorcode_query` and `vectorcode_vectorise`
+tools. You can customise the members of this toolbox by the `include_in_toolbox`
+option explained below.
 
 ```lua
 ---@module "vectorcode"
@@ -115,7 +119,9 @@ opts = {
               adapter = nil,
               query_augmented = true,
             }
-          }
+          },
+          files_ls = {},
+          files_rm = {}
         } 
       },
     },
@@ -132,7 +138,10 @@ The following are the common options that all 3 tools supports:
   `false`;
 - `requires_approval`: whether CodeCompanion.nvim asks for your approval before
   executing the tool call. Default: `false` for `ls` and `query`; `true` for
-  `vectorise`.
+  `vectorise`;
+- `include_in_toolbox`: whether this tool should be included in
+  `vectorcode_toolbox`. Default: `true` for `query`, `vectorise` and `ls`,
+  `false` for `files_*`.
 
 The `query` tool contains the following extra config options:
 - `chunk_mode`: boolean, whether the VectorCode backend should return chunks or
