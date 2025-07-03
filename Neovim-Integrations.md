@@ -100,6 +100,8 @@ opts = {
           collapse = false, -- whether the individual tools should be shown in the chat
         },
         tool_opts = {
+          ---@type VectorCode.CodeCompanion.ToolOpts
+          ["*"] = {},
           ---@type VectorCode.CodeCompanion.LsToolOpts
           ls = {},
           ---@type VectorCode.CodeCompanion.VectoriseToolOpts
@@ -129,7 +131,7 @@ opts = {
 }
 ```
 
-The following are the common options that all 3 tools supports:
+The following are the common options that all tools supports:
 
 - `use_lsp`: whether to use the LSP backend to run the queries. Using LSP
   provides some insignificant performance boost and a nice notification pop-up
@@ -143,12 +145,17 @@ The following are the common options that all 3 tools supports:
   `vectorcode_toolbox`. Default: `true` for `query`, `vectorise` and `ls`,
   `false` for `files_*`.
 
+In the `tool_opts` table, you may either configure these common options
+individually, or use the `["*"]` key to specify the default settings for all
+tools. If you've set both the default settings (via `["*"]`) and the individual
+settings for a tool, the individual settings take precedence.
+
 The `query` tool contains the following extra config options:
 - `chunk_mode`: boolean, whether the VectorCode backend should return chunks or
   full documents. Default: `false`;
 - `max_num` and `default_num`: If they're set to integers, they represent the
   default and maximum allowed number of results returned by VectorCode
-  (regardless of document or chunk mode). They can also be set to tables with 2
+  (regardless of  document or chunk mode). They can also be set to tables with 2
   keys: `document` and `chunk`. In this case, their values would be used for the
   corresponding mode. You may ask the LLM to request a different number of
   chunks or documents, but they'll be capped by the values in `max_num`.
