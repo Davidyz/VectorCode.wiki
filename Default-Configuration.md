@@ -3,9 +3,7 @@
 ```json5
 // ~/.config/vectorcode/config.json5
 {
-  // "host": "127.0.0.1", // before 0.6.8
-  // "port": 8000, // before 0.6.8
-  "db_url": "http://127.0.0.1:8000", // since 0.6.8
+  "db_url": "http://127.0.0.1:8000",
   "embedding_function": "SentenceTransformerEmbeddingFunction",
   "embedding_params": {},
   "db_path": "~/.local/share/vectorcode/chromadb/",
@@ -14,8 +12,9 @@
   "chunk_size": 2500,
   "overlap_ratio": 0.2,
   "query_multiplier": -1,
-  "reranker": "CrossEncoderReranker",
+  "reranker": "NaiveReranker",
   "reranker_params": {
+    // This only applies if you use `CrossEncoderReranker`
     "model_name_or_path": "cross-encoder/ms-marco-MiniLM-L-6-v2"
   },
   "hnsw": {
